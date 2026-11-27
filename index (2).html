@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PayloadPixel | Smart IT Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f9ff;
+      --surface: #ffffff;
+      --tint: #eff4ff;
+      --tint-2: #e5eeff;
+      --tint-3: #dce9ff;
+      --ink: #0b1c30;
+      --muted: #565e74;
+      --body: #5c403c;
+      --red: #dc2626;
+      --red-deep: #b70011;
+      --line: #bec6e0;
+      --placeholder: #9ca3af;
+      --radius-lg: 16px;
+      --radius-md: 8px;
+      --shadow-soft: 0 1px 2px 0 rgba(0,0,0,0.05);
+      --shadow-card: 0 1px 1px rgba(0,0,0,0.05);
+      --font-head: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font: 700 12px/16px var(--font-body);
+      letter-spacing: 0.6px; text-transform: uppercase; color: var(--red-deep);
+    }
+    .eyebrow .dash { width: 24px; height: 4px; border-radius: 12px; background: var(--red); }
+    .h2 {
+      font: 700 36px/44px var(--font-head);
+      letter-spacing: -0.9px; color: var(--ink);
+    }
+    .lead { font-size: 16px; color: var(--muted); line-height: 26px; }
+    .mono { font-family: var(--font-mono); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 32px; border-radius: 8px; font: 600 14px/20px var(--font-body);
+      letter-spacing: 0.14px; border: none; cursor: pointer; transition: transform .15s, box-shadow .15s, background .15s;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: #c81e1e; }
+    .btn-white { background: #fff; color: var(--red); box-shadow: var(--shadow-card); }
+    .btn-soft { background: var(--tint-3); color: var(--ink); box-shadow: none; }
+    .btn-plain { background: #fff; color: var(--ink); box-shadow: var(--shadow-card); }
+
+    /* ---------- HEADER ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.9);
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      box-shadow: 0 1px 8px 0 rgba(0,0,0,0.04);
+    }
+    .header-inner {
+      height: 80px; max-width: 1440px; margin: 0 auto; padding: 0 48px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { display: flex; flex-direction: column; flex-shrink: 0; }
+    .brand-name { font: 600 20px/28px var(--font-head); letter-spacing: -.5px; color: var(--ink); white-space: nowrap; }
+    .brand-name span { color: var(--red); }
+    .brand-sub { font: 600 12px/16px var(--font-body); letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a { font: 600 14px/20px var(--font-body); letter-spacing: .14px; color: var(--body); white-space: nowrap; transition: color .15s; }
+    .nav-links a:hover { color: var(--red); }
+    .nav-links a.active { font: 700 16px/24px var(--font-head); color: var(--red); }
+    .header-actions { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+    .header-phone {
+      display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px;
+      background: var(--tint); font: 700 13px/20px var(--font-mono); color: var(--ink); white-space: nowrap;
+    }
+    .header-phone svg { width: 14px; height: 14px; stroke: var(--red); fill: none; stroke-width: 2; flex-shrink: 0; }
+    .header-cta {
+      padding: 8px 16px; border-radius: 8px; background: var(--red); color: #fff; text-align: center;
+      font: 600 14px/20px var(--font-body); letter-spacing: .14px; box-shadow: var(--shadow-card); white-space: nowrap;
+      transition: background .15s;
+    }
+    .header-cta:hover { background: #c81e1e; }
+    .menu-toggle {
+      display: none; width: 32px; height: 32px; border-radius: 12px; border: none; cursor: pointer;
+      background: var(--red-deep); align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .menu-toggle svg { width: 12px; height: 12px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; }
+
+    @media (max-width: 1280px) {
+      .header-inner { padding: 0 24px; }
+    }
+    @media (max-width: 1100px) {
+      .header-phone { display: none; }
+      .nav-links {
+        display: none; position: absolute; top: 80px; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0;
+        background: #fff; padding: 8px 24px 16px; box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 0; border-bottom: 1px solid var(--tint-2); }
+      .menu-toggle { display: inline-flex; }
+    }
+    @media (max-width: 640px) {
+      .header-inner { padding: 0 16px; }
+      .header-cta { display: none; }
+      .brand-sub { display: none; }
+    }
+
+    /* ---------- SECTION 1: HERO ---------- */
+    .hero {
+      position: relative; overflow: hidden; background: #fff;
+      padding: 48px 0 64px;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; opacity: .03; pointer-events: none;
+      background-image: radial-gradient(circle at 50% 50%, rgba(183,0,17,1) 0%, rgba(183,0,17,0) 6%);
+      background-size: 90px 50px;
+    }
+    .blob-1 {
+      position: absolute; top: -160px; right: -160px; width: 384px; height: 384px;
+      background: rgba(255,218,214,0.2); filter: blur(64px); border-radius: 12px; pointer-events: none;
+    }
+    .blob-2 {
+      position: absolute; bottom: 0; left: 25%; right: 50%; height: 320px;
+      background: rgba(183,0,17,0.05); filter: blur(40px); border-radius: 12px; pointer-events: none;
+    }
+    .hero-grid {
+      position: relative; display: grid; grid-template-columns: repeat(12, minmax(0,1fr));
+      gap: 24px; align-items: center;
+    }
+    .hero-left { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 24px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+      background: var(--tint); padding: 6px 16px; border-radius: 12px; box-shadow: var(--shadow-card);
+      font: 700 12px/16px var(--font-body); letter-spacing: 0.6px; text-transform: uppercase; color: var(--ink);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); display: inline-block; flex-shrink: 0; }
+    .hero h1 {
+      font: 800 56px/60.5px var(--font-head); letter-spacing: -1.4px; color: var(--ink);
+    }
+    .hero h1 span { color: var(--red); display: block; }
+    .hero-sub { display: flex; flex-direction: column; gap: 8px; max-width: 576px; }
+    .hero-sub p.big { font: 500 18px/29px var(--font-body); color: var(--muted); }
+    .hero-sub p.small { font-size: 16px; line-height: 26px; color: var(--body); }
+    .cta-group { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding-top: 8px; }
+    .tags { position: relative; padding-top: 16px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 6px;
+      background: var(--tint-2); font: 600 12px/16px var(--font-body); letter-spacing: .6px; color: var(--ink);
+    }
+    .tag .sep { color: rgba(86,94,116,.4); margin: 0 2px; }
+    .tag svg { width: 14px; height: 12px; }
+
+    .hero-right {
+      grid-column: 8 / span 5; background: #fff; border-radius: 16px; padding: 24px;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+      position: relative; overflow: hidden;
+    }
+    .hero-right::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--red);
+    }
+    .term-head {
+      display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; margin-bottom: 4px;
+    }
+    .term-left { display: flex; align-items: center; gap: 8px; }
+    .term-left .bar { width: 12px; height: 12px; border-radius: 50%; }
+    .term-title { font: 500 13px/20px var(--font-mono); color: var(--muted); padding-left: 8px; }
+    .live {
+      display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 12px;
+      background: var(--tint); font: 700 12px/16px var(--font-body); color: var(--red); letter-spacing: .6px;
+    }
+    .net {
+      background: var(--tint); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .net-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .net-label { font: 600 12px/16px var(--font-body); letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+    .net-title { font: 700 20px/28px var(--font-head); color: var(--ink); letter-spacing: -.2px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; background: #fff;
+      border-radius: 4px; box-shadow: var(--shadow-card); font: 700 13px/20px var(--font-mono); color: var(--ink);
+      white-space: nowrap;
+    }
+    .svg-box {
+      background: #fff; border-radius: 4px; box-shadow: var(--shadow-card); padding: 12px;
+    }
+    .svg-box svg { width: 100%; height: auto; }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .metric { background: #fff; border-radius: 8px; padding: 12px; box-shadow: var(--shadow-card); }
+    .metric .m-label { display: flex; align-items: center; gap: 6px; font: 600 12px/16px var(--font-body); letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+    .metric .m-value { font: 700 24px/32px var(--font-head); color: var(--ink); letter-spacing: -.36px; margin-top: 4px; }
+    .metric .m-foot { font: 700 11px/16.5px var(--font-mono); color: var(--red-deep); margin-top: 4px; }
+    .log {
+      background: #fff; border-radius: 4px; box-shadow: var(--shadow-card); padding: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .log-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .log-text { font: 500 11px/16.5px var(--font-mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .log-pass { font: 700 11px/16.5px var(--font-mono); color: var(--red); flex-shrink: 0; }
+
+    /* ---------- SECTION 2: ACHIEVEMENTS ---------- */
+    .achievements { padding: 64px 0; background: var(--bg); }
+    .ach-head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 48px; flex-wrap: wrap;
+    }
+    .ach-intro { max-width: 672px; display: flex; flex-direction: column; gap: 8px; }
+    .ach-intro .lead { padding-top: 4px; }
+    .chips {
+      display: flex; gap: 12px; background: var(--tint); border-radius: 8px; padding: 12px;
+    }
+    .chips > div { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 12px; text-align: center; }
+    .chips .v { font: 800 24px/32px var(--font-head); letter-spacing: -.36px; }
+    .chips .k { font: 500 12px/16px var(--font-body); letter-spacing: .6px; color: var(--muted); }
+    .pillars { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
+    .pillar {
+      position: relative; background: #fff; border-radius: 16px; padding: 24px; box-shadow: var(--shadow-soft);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 24px; overflow: hidden;
+    }
+    .pillar .bar { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--tint-2); }
+    .pillar.feature { background: var(--tint); }
+    .pillar.feature .bar { background: var(--red); }
+    .icon-box {
+      width: 48px; height: 48px; border-radius: 8px; background: var(--tint);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .icon-box.red { background: var(--red); }
+    .icon-box svg { width: 24px; height: 24px; stroke: var(--red); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .icon-box.red svg { stroke: #fff; }
+    .pillar h3 { font: 700 20px/28px var(--font-head); letter-spacing: -.2px; margin-top: 16px; }
+    .pillar p { font-size: 16px; line-height: 26px; color: var(--muted); margin-top: 12px; }
+    .pillar .foot {
+      display: flex; align-items: center; justify-content: space-between; padding-top: 16px; margin-top: 16px;
+      border-top: 1px solid rgba(190,198,224,.35);
+      font: 700 12px/16px var(--font-body); letter-spacing: .6px; text-transform: uppercase; color: var(--red-deep);
+    }
+    .pillar.feature .foot { color: var(--red); }
+    .pillar .foot .arrow { font-size: 14px; }
+    .callout {
+      position: relative; margin-top: 24px; background: #fff; border-radius: 16px; padding: 32px 32px 32px 44px;
+      box-shadow: var(--shadow-soft); display: flex; align-items: center; justify-content: space-between; gap: 24px; overflow: hidden; flex-wrap: wrap;
+    }
+    .callout::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: var(--red); }
+    .callout-left { display: flex; align-items: center; gap: 16px; }
+    .callout-badge { width: 56px; height: 56px; border-radius: 12px; background: var(--tint); display: flex; align-items: center; justify-content: center; }
+    .callout-badge svg { width: 26px; height: 26px; stroke: var(--red); fill: none; stroke-width: 2; }
+    .callout .kicker { font: 700 12px/16px var(--font-body); letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+    .callout .quote { font: 700 20px/28px var(--font-head); letter-spacing: -.2px; margin-top: 2px; }
+    .partner-btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; background: var(--tint-3);
+      border-radius: 8px; font: 600 14px/20px var(--font-body); letter-spacing: .14px; color: var(--ink);
+    }
+
+    /* ---------- SECTION 3: LEAD FORM ---------- */
+    .lead-section { padding: 64px 0; background: #fff; }
+    .form-intro { max-width: 768px; margin: 0 auto 48px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .form-intro .pill-red {
+      display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 12px; background: var(--tint);
+      font: 700 12px/16px var(--font-body); letter-spacing: .6px; text-transform: uppercase; color: var(--red);
+    }
+    .form-intro .h2 { margin-top: 4px; }
+    .form-intro .lead { font-size: 18px; line-height: 29px; }
+    .lead-grid { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 24px; align-items: start; }
+    .lead-left { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 24px; }
+    .trust-card { background: var(--tint); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+    .trust-card h3 { font: 700 20px/28px var(--font-head); letter-spacing: -.2px; }
+    .trust-item { display: flex; gap: 12px; align-items: flex-start; }
+    .trust-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 8px; background: #fff; box-shadow: var(--shadow-card);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .trust-icon svg { width: 18px; height: 18px; stroke: var(--red); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .trust-item h4 { font: 600 18px/24px var(--font-body); letter-spacing: -.18px; }
+    .trust-item p { font-size: 14px; line-height: 20px; color: var(--muted); letter-spacing: .07px; }
+    .contact-card { background: var(--tint); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .contact-card .label { font: 700 12px/16px var(--font-body); letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+    .contact-row { display: flex; align-items: center; gap: 8px; }
+    .contact-row svg { width: 16px; height: 16px; stroke: var(--red); fill: none; stroke-width: 2; flex-shrink: 0; }
+    .contact-row .mono-text { font: 700 13px/20px var(--font-mono); color: var(--ink); letter-spacing: -.13px; }
+    .contact-row .mono-text.regular { font-weight: 500; }
+    .contact-row .plain { font-size: 14px; color: var(--muted); }
+
+    .form-card {
+      position: relative; grid-column: 6 / span 7; background: var(--bg); border-radius: 16px; padding: 32px;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .form-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: var(--red); }
+    form { display: flex; flex-direction: column; gap: 16px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font: 600 12px/16px var(--font-body); letter-spacing: .6px; color: var(--ink); }
+    .field label .req { color: var(--red); }
+    .input-wrap { position: relative; }
+    .input-wrap svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; stroke: var(--muted); fill: none; stroke-width: 2; pointer-events: none; }
+    .field input {
+      width: 100%; background: #fff; border: 1px solid transparent; border-radius: 8px; padding: 10px 12px 10px 40px;
+      font: 400 16px/24px var(--font-body); color: var(--ink); box-shadow: var(--shadow-soft); outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .field input::placeholder { color: var(--placeholder); }
+    .field input:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(220,38,38,0.12); }
+    .field input:invalid:not(:placeholder-shown):not(:focus) { border-color: var(--red-deep); }
+    .submit-btn { width: 100%; padding: 16px 32px; font: 700 20px/28px var(--font-head); letter-spacing: -.2px; margin-top: 8px; }
+    .submit-btn:disabled { opacity: .7; cursor: wait; transform: none; }
+    .privacy { display: flex; align-items: center; justify-content: center; gap: 6px; font: 600 12px/16px var(--font-body); letter-spacing: .6px; color: var(--muted); padding-top: 4px; }
+    .privacy svg { width: 11px; height: 14px; stroke: var(--muted); fill: none; stroke-width: 2; }
+    .status { display: none; padding: 12px 16px; border-radius: 8px; font-size: 14px; line-height: 20px; font-weight: 500; }
+    .status.show { display: block; }
+    .status.ok { background: #dcfce7; color: #166534; }
+    .status.err { background: #fee2e2; color: var(--red-deep); }
+
+    /* ---------- SECTION 4: REVIEWS ---------- */
+    .reviews { padding: 64px 0; background: var(--bg); }
+    .rev-head { max-width: 768px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 48px; }
+    .rev-head .lead { padding-top: 4px; }
+    .rev-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 24px; align-items: stretch; }
+    .review {
+      background: #fff; border-radius: 16px; padding: 24px; box-shadow: var(--shadow-card);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .stars { display: flex; gap: 2px; }
+    .stars svg { width: 15px; height: 14px; fill: #f59e0b; }
+    .review blockquote { font: italic 400 14px/22.75px var(--font-body); letter-spacing: .07px; color: var(--body); }
+    .author { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid rgba(190,198,224,.3); }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 12px; background: var(--tint); color: var(--red);
+      display: flex; align-items: center; justify-content: center; font: 700 14px/20px var(--font-body); flex-shrink: 0;
+    }
+    .author .name { font: 700 14px/20px var(--font-body); letter-spacing: .14px; }
+    .author .role { font: 600 12px/16px var(--font-body); letter-spacing: .6px; color: var(--muted); }
+    .rev-cta {
+      margin-top: 32px; background: var(--tint); border-radius: 16px; padding: 32px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    }
+    .rev-cta h4 { font: 700 20px/28px var(--font-head); letter-spacing: -.2px; }
+    .rev-cta p { font-size: 16px; line-height: 24px; color: var(--muted); margin-top: 4px; }
+    .rev-cta .btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    /* ---------- SECTION 5: FAQ ---------- */
+    .faq { padding: 64px 140px; background: #fff; }
+    .faq-inner { max-width: 1000px; margin: 0 auto; padding: 0 48px; display: flex; flex-direction: column; gap: 32px; }
+    .faq-head { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+    .faq-head .h2 { margin-top: 4px; }
+    .faq-head .lead { font-size: 16px; line-height: 24px; }
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    details {
+      background: var(--bg); border-radius: 16px; padding: 16px; box-shadow: var(--shadow-card);
+    }
+    summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    .q { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .q-num {
+      width: 32px; height: 32px; border-radius: 4px; background: var(--tint); color: var(--red);
+      display: flex; align-items: center; justify-content: center; font: 700 12px/16px var(--font-body); flex-shrink: 0;
+    }
+    .q-text { font: 600 18px/24px var(--font-body); letter-spacing: -.18px; color: var(--ink); }
+    .chev { width: 12px; height: 8px; stroke: var(--ink); fill: none; stroke-width: 2; flex-shrink: 0; transition: transform .2s; }
+    details[open] .chev { transform: rotate(180deg); }
+    .answer { padding: 16px 32px 4px 44px; font-size: 16px; line-height: 26px; color: var(--muted); }
+
+    /* ---------- SECTION 6: FOOTER CTA ---------- */
+    .footer-cta { padding: 32px 48px; background: var(--tint); }
+    .footer-card {
+      background: #fff; border-radius: 16px; padding: 24px; box-shadow: var(--shadow-card);
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+      max-width: 1280px; margin: 0 auto;
+    }
+    .footer-left { display: flex; align-items: center; gap: 16px; }
+    .footer-badge { width: 48px; height: 48px; border-radius: 8px; background: var(--red); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .footer-badge svg { width: 20px; height: 16px; stroke: #fff; fill: none; stroke-width: 2; }
+    .footer-left h4 { font: 700 20px/28px var(--font-head); letter-spacing: -.2px; }
+    .footer-left p { font-size: 14px; line-height: 20px; color: var(--muted); letter-spacing: .07px; }
+    .footer-cta .btn { padding: 12px 32px; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1100px) {
+      .hero h1 { font-size: 46px; line-height: 52px; }
+      .faq { padding: 64px 24px; }
+      .faq-inner { padding: 0; }
+      .rev-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 900px) {
+      .wrap { padding: 0 24px; }
+      .hero-left, .hero-right { grid-column: 1 / -1; }
+      .hero-right { max-width: 560px; width: 100%; }
+      .pillars { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .lead-left, .form-card { grid-column: 1 / -1; }
+      .h2 { font-size: 30px; line-height: 38px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 16px; }
+      .hero { padding: 32px 0 48px; }
+      .hero h1 { font-size: 36px; line-height: 42px; letter-spacing: -1px; }
+      .hero-sub p.big { font-size: 16px; line-height: 26px; }
+      .cta-group .btn { width: 100%; }
+      .chips { flex-wrap: wrap; justify-content: space-between; }
+      .chips > div { flex: 1 1 45%; }
+      .pillars, .rev-grid { grid-template-columns: 1fr; }
+      .field-row { grid-template-columns: 1fr; }
+      .form-card { padding: 24px; }
+      .callout { padding: 24px 24px 24px 32px; }
+      .faq { padding: 48px 0; }
+      .faq-inner { padding: 0 16px; }
+      .answer { padding-left: 16px; }
+      .footer-cta { padding: 24px 16px; }
+      .metrics { grid-template-columns: 1fr; }
+      .h2 { font-size: 26px; line-height: 34px; letter-spacing: -.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#home" class="brand" aria-label="PayloadPixel home">
+        <span class="brand-name">Payload<span>Pixel</span></span>
+        <span class="brand-sub">Cybersecurity &amp; IT</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#services">Services</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a href="#consult">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+919047043908" class="header-phone">
+          <svg viewBox="0 0 15 15"><path d="M3 1h3l1 3-2 1.5a8 8 0 0 0 3.5 3.5L10 7.5l3 1v3a1 1 0 0 1-1 1A11 11 0 0 1 2 2a1 1 0 0 1 1-1z"/></svg>
+          <span>+91<br />9047043908</span>
+        </a>
+        <a href="#consult" class="header-cta">Get a Free<br />Consultation</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 12 12"><path d="M1 3h10M1 6h10M1 9h10"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ SECTION 1: HERO ============ -->
+  <section class="hero" id="home">
+    <div class="blob-1"></div>
+    <div class="blob-2"></div>
+
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="pill">
+            <span class="dot"></span>
+            <svg width="11" height="13" viewBox="0 0 11 13" fill="none" stroke="#dc2626" stroke-width="1.6"><path d="M6 0L0 7.5h4.5L3.5 13 10 5.5H5.5z"/></svg>
+            SMART IT SOLUTIONS. BUILT FOR YOUR BUSINESS.
+          </div>
+
+          <h1>Your Technology.<span>Our Expertise.</span>Better Results.</h1>
+
+          <div class="hero-sub">
+            <p class="big">From secure networks and CCTV installations to modern websites<br />and cybersecurity, PayloadPixel helps businesses build, protect,<br />and manage their digital infrastructure.</p>
+            <p class="small">We make technology simple, reliable, and accessible — so you can focus on<br />running your business.</p>
+          </div>
+
+          <div class="cta-group">
+            <a href="#consult" class="btn btn-red">
+              Get a Free Consultation
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.8"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
+            </a>
+            <a href="#services" class="btn btn-white">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#dc2626" stroke-width="1.8"><circle cx="7" cy="7" r="5.5"/><path d="M7 4v3l2 1.5"/></svg>
+              Explore Our Services
+            </a>
+          </div>
+
+          <div class="tags">
+            <span class="tag">
+              <svg viewBox="0 0 14 12" fill="none" stroke="#0b1c30" stroke-width="1.4"><rect x="1" y="2" width="9" height="7" rx="1"/><path d="M10 5l3-2v6l-3-2"/></svg>
+              CCTV Installation
+            </span>
+            <span class="sep">•</span>
+            <span class="tag">
+              <svg viewBox="0 0 14 12" fill="none" stroke="#0b1c30" stroke-width="1.4"><rect x="1" y="1" width="12" height="8" rx="1"/><path d="M4 11h6"/></svg>
+              Website Development
+            </span>
+            <span class="sep">•</span>
+            <span class="tag">
+              <svg viewBox="0 0 14 12" fill="none" stroke="#0b1c30" stroke-width="1.4"><circle cx="7" cy="6" r="2"/><path d="M2 3a7 7 0 0 0 0 6M12 3a7 7 0 0 1 0 6"/></svg>
+              Networking
+            </span>
+            <span class="sep">•</span>
+            <span class="tag">
+              <svg viewBox="0 0 12 14" fill="none" stroke="#0b1c30" stroke-width="1.4"><path d="M6 1l5 2v4c0 3-2.5 5-5 6-2.5-1-5-3-5-6V3z"/></svg>
+              Cybersecurity
+            </span>
+          </div>
+        </div>
+
+        <!-- Technical dashboard visual -->
+        <div class="hero-right">
+          <div class="term-head">
+            <div class="term-left">
+              <span class="bar" style="background:#dc2626"></span>
+              <span class="bar" style="background:#bec6e0"></span>
+              <span class="bar" style="background:#dce9ff"></span>
+              <span class="term-title">payloadpixel.engine.status</span>
+            </div>
+            <span class="live"><span class="dot" style="width:8px;height:8px"></span>LIVE</span>
+          </div>
+
+          <div class="net">
+            <div class="net-top">
+              <div>
+                <div class="net-label">Zero-Trust Telemetry</div>
+                <div class="net-title">Core Infrastructure Mesh</div>
+              </div>
+              <span class="chip">
+                <svg width="16" height="15" viewBox="0 0 16 15" fill="none" stroke="#dc2626" stroke-width="1.6"><path d="M8 1l6 2.5v4c0 3-2.5 5.5-6 6.5-3.5-1-6-3.5-6-6.5v-4z"/></svg>
+                SHA-256 ACTIVE
+              </span>
+            </div>
+
+            <div class="svg-box">
+              <svg viewBox="0 0 375 161" aria-label="Network topology diagram">
+                <g stroke="#bec6e0" stroke-width="1.2" fill="none">
+                  <path d="M18 80 L62 46 L312 46 L357 80" />
+                  <path d="M62 46 L62 126 L312 126 L312 46" />
+                  <path d="M62 66 L312 66 M62 106 L312 106" />
+                  <path d="M62 80 L312 80" stroke-dasharray="3 3" />
+                </g>
+                <g>
+                  <rect x="128" y="56" width="26" height="26" rx="4" fill="#fff" stroke="#dc2626" stroke-width="1.6" />
+                  <rect x="200" y="56" width="26" height="26" rx="4" fill="#fff" stroke="#dc2626" stroke-width="1.6" />
+                  <rect x="164" y="92" width="32" height="32" rx="6" fill="#dc2626" />
+                  <circle cx="46" cy="80" r="16" fill="#fff" stroke="#dc2626" stroke-width="1.6" />
+                  <circle cx="330" cy="80" r="16" fill="#fff" stroke="#dc2626" stroke-width="1.6" />
+                  <circle cx="178" cy="34" r="12" fill="#b70011" />
+                  <circle cx="178" cy="34" r="5" fill="#fff" />
+                </g>
+                <text x="40" y="86" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#0b1c30">GATE</text>
+                <text x="306" y="86" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#0b1c30">HOST</text>
+                <text x="178" y="112" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#b70011" text-anchor="middle">VAPT</text>
+              </svg>
+            </div>
+
+            <div class="metrics">
+              <div class="metric">
+                <div class="m-label">
+                  <svg width="13" height="11" viewBox="0 0 13 11" fill="none" stroke="#565e74" stroke-width="1.5"><path d="M1 9l3-4 3 2 4-5"/></svg>
+                  Uptime Reliability
+                </div>
+                <div class="m-value">99.9%</div>
+                <div class="m-foot">Continuous Sentinel</div>
+              </div>
+              <div class="metric">
+                <div class="m-label">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#565e74" stroke-width="1.5"><circle cx="6" cy="6" r="5"/><path d="M6 3v3l2 1"/></svg>
+                  Monitoring
+                </div>
+                <div class="m-value">24/7/365</div>
+                <div class="m-foot">Zero-Trust Protected</div>
+              </div>
+            </div>
+
+            <div class="log">
+              <div class="log-left">
+                <span class="dot"></span>
+                <span class="log-text">LOG: Rule #8821 matched [CCTV Stream Encrypted]</span>
+              </div>
+              <span class="log-pass">PASS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 2: ACHIEVEMENTS ============ -->
+  <section class="achievements" id="services">
+    <div class="wrap">
+      <div class="ach-head" id="achievements">
+        <div class="ach-intro">
+          <div class="eyebrow"><span class="dash"></span>OUR WORK. OUR COMMITMENT.</div>
+          <h2 class="h2">Delivering Technology That Works.</h2>
+          <p class="lead">At PayloadPixel, we focus on practical solutions, quality execution, and lasting client<br />relationships. Every project is an opportunity to solve a problem, improve security, and<br />make technology work better.</p>
+        </div>
+        <div class="chips">
+          <div><span class="v" style="color:#dc2626">100+</span><span class="k">Systems<br />Secured</span></div>
+          <div><span class="v" style="color:#b70011">99.9%</span><span class="k">Reliable<br />Uptime</span></div>
+          <div><span class="v">100%</span><span class="k">Satisfaction</span></div>
+          <div><span class="v" style="color:#dc2626">24/7</span><span class="k">Rapid<br />Response</span></div>
+        </div>
+      </div>
+
+      <div class="pillars">
+        <!-- 1 -->
+        <article class="pillar">
+          <div class="bar"></div>
+          <div>
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24"><path d="M2 7h13v10H2z"/><path d="M15 11l7-4v10l-7-4"/></svg>
+            </div>
+            <h3>CCTV Installation</h3>
+            <p>Reliable surveillance solutions for homes and businesses. High-definition monitoring, centralized NVR configurations, remote mobile feeds, and blind-spot mitigation.</p>
+          </div>
+          <div class="foot"><span>Surveillance Architecture</span><span class="arrow">→</span></div>
+        </article>
+
+        <!-- 2 -->
+        <article class="pillar">
+          <div class="bar"></div>
+          <div>
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <h3>Website Development</h3>
+            <p>Modern, responsive websites built around your business needs. Lightning-fast performance, SEO optimization, and intuitive user experiences that convert visitors into clients.</p>
+          </div>
+          <div class="foot"><span>Responsive Digital Fronts</span><span class="arrow">→</span></div>
+        </article>
+
+        <!-- 3 -->
+        <article class="pillar">
+          <div class="bar"></div>
+          <div>
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-2h14v2"/></svg>
+            </div>
+            <h3>Network Solutions</h3>
+            <p>Structured and dependable network infrastructure. Enterprise-grade switching, firewall hardening, redundant wireless coverage, and unified cable management.</p>
+          </div>
+          <div class="foot"><span>High-Speed Infrastructure</span><span class="arrow">→</span></div>
+        </article>
+
+        <!-- 4 -->
+        <article class="pillar">
+          <div class="bar"></div>
+          <div>
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3>Cybersecurity (VAPT)</h3>
+            <p>Security assessments to identify vulnerabilities and reduce risks. Comprehensive penetration testing of web applications, cloud assets, and internal environments.</p>
+          </div>
+          <div class="foot"><span>Penetration Testing &amp; Audits</span><span class="arrow">→</span></div>
+        </article>
+
+        <!-- 5 -->
+        <article class="pillar">
+          <div class="bar"></div>
+          <div>
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
+            </div>
+            <h3>Endpoint Security</h3>
+            <p>Protection for business devices and digital environments. Anti-malware, endpoint detection &amp; response (EDR), patch governance, and credential isolation.</p>
+          </div>
+          <div class="foot"><span>Device Defense</span><span class="arrow">→</span></div>
+        </article>
+
+        <!-- 6 (feature) -->
+        <article class="pillar feature">
+          <div class="bar"></div>
+          <div>
+            <div class="icon-box red">
+              <svg viewBox="0 0 24 24"><path d="M4 20V8l8-5 8 5v12"/><path d="M9 20v-6h6v6"/></svg>
+            </div>
+            <h3>Custom Implementations</h3>
+            <p>Need custom integrations or full-scale office cabling? We combine all 5 disciplines into seamless, turn-key technical deployments.</p>
+          </div>
+          <div class="foot"><span>Discuss Custom Scope</span><span class="arrow">→</span></div>
+        </article>
+      </div>
+
+      <div class="callout">
+        <div class="callout-left">
+          <div class="callout-badge">
+            <svg viewBox="0 0 26 24"><path d="M3 4h20v12H12l-5 4v-4H3z"/></svg>
+          </div>
+          <div>
+            <div class="kicker">PayloadPixel Value Guarantee</div>
+            <div class="quote">"Our success is measured by the problems we solve and the value we deliver."</div>
+          </div>
+        </div>
+        <a href="#consult" class="partner-btn">
+          Partner With Us
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="none" stroke="#0b1c30" stroke-width="1.6"><path d="M1 5.5h14M11 1l4.5 4.5L11 10"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 3: LEAD FORM ============ -->
+  <section class="lead-section" id="consult">
+    <div class="wrap">
+      <div class="form-intro">
+        <span class="pill-red">Let's Discuss Your Project</span>
+        <h2 class="h2">Have an IT Challenge? Let's Solve It.</h2>
+        <p class="lead">Looking for better security, a professional website, or a reliable network? Tell us what you<br />need. We'll understand your requirements and help you find the right solution.</p>
+      </div>
+
+      <div class="lead-grid">
+        <div class="lead-left">
+          <div class="trust-card">
+            <h3>Why Consult PayloadPixel?</h3>
+
+            <div class="trust-item">
+              <div class="trust-icon">
+                <svg viewBox="0 0 16 18"><path d="M3 2h10v14H3z"/><path d="M6 6h4M6 9h4M6 12h2"/></svg>
+              </div>
+              <div>
+                <h4>Clear, Pragmatic Guidance</h4>
+                <p>No unnecessary jargon. We outline exact costs,<br />timelines, and technical requirements upfront.</p>
+              </div>
+            </div>
+
+            <div class="trust-item">
+              <div class="trust-icon">
+                <svg viewBox="0 0 16 18"><path d="M9 1L2 10h5l-1 7 7-9H8z"/></svg>
+              </div>
+              <div>
+                <h4>Fast Turnaround</h4>
+                <p>Receive an initial response and diagnostic<br />assessment within 24 hours of submission.</p>
+              </div>
+            </div>
+
+            <div class="trust-item">
+              <div class="trust-icon">
+                <svg viewBox="0 0 10 18"><path d="M5 1l4 2v5c0 4-2 6.5-4 8-2-1.5-4-4-4-8V3z"/></svg>
+              </div>
+              <div>
+                <h4>Certified Security Expertise</h4>
+                <p>Our engineers bring professional testing rigor to both<br />hardware setups and cloud software.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="label">Direct Channels</div>
+            <div class="contact-row">
+              <svg viewBox="0 0 15 15"><path d="M3 1h3l1 3-2 1.5a8 8 0 0 0 3.5 3.5L10 7.5l3 1v3a1 1 0 0 1-1 1A11 11 0 0 1 2 2a1 1 0 0 1 1-1z"/></svg>
+              <span class="mono-text">+91 9047043908</span>
+            </div>
+            <div class="contact-row">
+              <svg viewBox="0 0 17 13"><rect x="1" y="1" width="15" height="11" rx="1.5"/><path d="M1 2l7.5 5 7.5-5"/></svg>
+              <span class="mono-text regular">payloadpixel@gmail.com</span>
+            </div>
+            <div class="contact-row">
+              <svg viewBox="0 0 13 17"><path d="M6.5 16s5.5-5.5 5.5-9.5a5.5 5.5 0 0 0-11 0C1 10.5 6.5 16 6.5 16z"/><circle cx="6.5" cy="6.5" r="2"/></svg>
+              <span class="plain">Aruppukottai, Tamil Nadu, India</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Consultation form: Name, Email, Phone only -->
+        <div class="form-card">
+          <form id="leadForm" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="name">Full Name <span class="req">*</span></label>
+                <div class="input-wrap">
+                  <svg viewBox="0 0 15 15"><circle cx="7.5" cy="5" r="3"/><path d="M1.5 14c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5"/></svg>
+                  <input id="name" name="name" type="text" placeholder="e.g. Anand Kumar" required autocomplete="name" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="email">Email Address <span class="req">*</span></label>
+                <div class="input-wrap">
+                  <svg viewBox="0 0 17 13"><rect x="1" y="1" width="15" height="11" rx="1.5"/><path d="M1 2l7.5 5 7.5-5"/></svg>
+                  <input id="email" name="email" type="email" placeholder="name@business.com" required autocomplete="email" />
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone Number <span class="req">*</span></label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 15 15"><path d="M3 1h3l1 3-2 1.5a8 8 0 0 0 3.5 3.5L10 7.5l3 1v3a1 1 0 0 1-1 1A11 11 0 0 1 2 2a1 1 0 0 1 1-1z"/></svg>
+                <input id="phone" name="phone" type="tel" placeholder="+91 90000 00000" required autocomplete="tel" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-red submit-btn" id="submitBtn">Get My Free Consultation</button>
+
+            <div id="statusMsg" class="status" role="status" aria-live="polite"></div>
+
+            <div class="privacy">
+              <svg viewBox="0 0 11 14"><rect x="1" y="6" width="9" height="7" rx="1"/><path d="M3 6V4a2.5 2.5 0 0 1 5 0v2"/></svg>
+              Your information is used only to respond to your enquiry.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 4: REVIEWS ============ -->
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <div class="rev-head">
+        <div class="eyebrow"><span class="dash"></span>CLIENT EXPERIENCES</div>
+        <h2 class="h2">Real Work. Honest Feedback.</h2>
+        <p class="lead">We believe good IT services are built on trust, communication, and consistent delivery. Our goal is to<br />make every client interaction straightforward, from the first conversation to project completion.</p>
+      </div>
+
+      <div class="rev-grid">
+        <div class="review">
+          <div>
+            <div class="stars" aria-label="5 stars">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>
+            </div>
+            <blockquote style="margin-top:11px">"PayloadPixel transformed our warehouse security. The 16-camera CCTV setup has zero blind spots, and the mobile stream has functioned without a single hiccup for 6 months."</blockquote>
+          </div>
+          <div class="author">
+            <div class="avatar">RS</div>
+            <div><div class="name">Rajesh Sundaram</div><div class="role">Operations Director, Logistic Hub</div></div>
+          </div>
+        </div>
+
+        <div class="review">
+          <div>
+            <div class="stars" aria-label="5 stars">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>
+            </div>
+            <blockquote style="margin-top:11px">"Our new portal is fast, professional, and easily managed. PayloadPixel listened to our exact business workflows and delivered a modern website ahead of schedule."</blockquote>
+          </div>
+          <div class="author">
+            <div class="avatar">MK</div>
+            <div><div class="name">Meera Krishnan</div><div class="role">Founder, MedHealth Diagnostics</div></div>
+          </div>
+        </div>
+
+        <div class="review">
+          <div>
+            <div class="stars" aria-label="5 stars">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>
+            </div>
+            <blockquote style="margin-top:11px">"We had constant Wi-Fi drops and congested bandwidth across our three office floors. Their network overhaul solved our bottlenecks entirely. True technical pros."</blockquote>
+          </div>
+          <div class="author">
+            <div class="avatar">VT</div>
+            <div><div class="name">Vignesh Thangaraj</div><div class="role">General Manager, TexFab Mills</div></div>
+          </div>
+        </div>
+
+        <div class="review">
+          <div>
+            <div class="stars" aria-label="5 stars">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>
+            </div>
+            <blockquote style="margin-top:11px">"Their VAPT report was remarkably detailed. They uncovered two high-risk authentication flaws our internal team missed, providing clear, step-by-step remediation."</blockquote>
+          </div>
+          <div class="author">
+            <div class="avatar">AN</div>
+            <div><div class="name">Anitha Natarajan</div><div class="role">CTO, CloudPay Solutions</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rev-cta">
+        <div>
+          <h4>Have we worked together?</h4>
+          <p>Your feedback helps us understand what we're doing well and where we<br />can improve.</p>
+        </div>
+        <div class="btns">
+          <a href="#consult" class="btn btn-red">Share Your Feedback</a>
+          <a href="#consult" class="btn btn-plain">Contact PayloadPixel</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 5: FAQ ============ -->
+  <section class="faq" id="faq">
+    <div class="faq-inner">
+      <div class="faq-head">
+        <span class="pill-red" style="display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:12px;background:var(--tint);font:700 12px/16px var(--font-body);letter-spacing:.6px;text-transform:uppercase;color:var(--red)">Got Questions?</span>
+        <h2 class="h2">Frequently Asked Questions</h2>
+        <p class="lead">Find clear, direct answers about our IT and cybersecurity services.</p>
+      </div>
+
+      <div class="faq-list">
+        <details open>
+          <summary>
+            <div class="q"><span class="q-num">01</span><span class="q-text">What IT services does PayloadPixel provide?</span></div>
+            <svg class="chev" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5"/></svg>
+          </summary>
+          <div class="answer">We provide CCTV installation, website development, networking solutions, Vulnerability Assessment and Penetration Testing (VAPT), and endpoint security services.</div>
+        </details>
+
+        <details>
+          <summary>
+            <div class="q"><span class="q-num">02</span><span class="q-text">Do you provide CCTV installation for homes and businesses?</span></div>
+            <svg class="chev" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5"/></svg>
+          </summary>
+          <div class="answer">Yes. We design, install, and configure CCTV systems for both homes and businesses, including NVR setup, remote mobile viewing, and blind-spot planning.</div>
+        </details>
+
+        <details>
+          <summary>
+            <div class="q"><span class="q-num">03</span><span class="q-text">Can you develop a website for my small business?</span></div>
+            <svg class="chev" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5"/></svg>
+          </summary>
+          <div class="answer">Yes. We build responsive, fast, SEO-friendly websites tailored to your business needs, from a simple business presence to a full portal.</div>
+        </details>
+
+        <details>
+          <summary>
+            <div class="q"><span class="q-num">04</span><span class="q-text">What is VAPT, and why does my business need it?</span></div>
+            <svg class="chev" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5"/></svg>
+          </summary>
+          <div class="answer">VAPT stands for Vulnerability Assessment and Penetration Testing. It finds security weaknesses in your web applications, cloud assets, and internal systems before attackers do, and gives you clear steps to fix them.</div>
+        </details>
+
+        <details>
+          <summary>
+            <div class="q"><span class="q-num">05</span><span class="q-text">How can I get a quotation for your services?</span></div>
+            <svg class="chev" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5"/></svg>
+          </summary>
+          <div class="answer">Fill in the consultation form above or call us directly. We'll review your requirements and respond with an initial assessment and quotation within 24 hours.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 6: FOOTER CTA ============ -->
+  <section class="footer-cta">
+    <div class="footer-card">
+      <div class="footer-left">
+        <div class="footer-badge">
+          <svg viewBox="0 0 20 16"><path d="M2 2h16v12H2z"/><path d="M6 14v2M14 14v2M4 16h12"/></svg>
+        </div>
+        <div>
+          <h4>Ready to Fortify and Streamline Your IT?</h4>
+          <p>Helping businesses and individuals build reliable IT infrastructure, strengthen cybersecurity, and establish their digital<br />presence.</p>
+        </div>
+      </div>
+      <a href="#consult" class="btn btn-red">
+        Start Your Project
+        <svg width="23" height="15" viewBox="0 0 23 15" fill="none" stroke="#fff" stroke-width="1.8"><path d="M1 7.5h20M16 2l5.5 5.5L16 13"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <script>
+    // Mobile header menu toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", function () {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Apps Script Web app URL (from your deployment)
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwEweCWwV1TyA7gNM0za6TiccVhNu1ejXjusS0hHBAONWTo3j5ABYWqVUj5eeccFhQ4Gg/exec";
+
+    const form = document.getElementById("leadForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    function showStatus(type, text) {
+      statusMsg.textContent = text;
+      statusMsg.className = "status show " + type;
+    }
+
+    function showSuccess() {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Get My Free Consultation";
+      form.reset();
+      showStatus("ok", "Thank you! We've received your details and will contact you within 24 hours.");
+    }
+
+    function showError() {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Get My Free Consultation";
+      showStatus("err", "Something went wrong. Please try again or call +91 9047043908.");
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+
+      if (!name || !email || !phone) {
+        showStatus("err", "Please fill in your name, email, and phone number.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+      statusMsg.className = "status";
+
+      const url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+
+      fetch(url, { method: "GET", mode: "no-cors" })
+        .then(() => showSuccess())
+        .catch(() => showError());
+    });
+  </script>
+</body>
+</html>
